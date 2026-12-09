@@ -266,7 +266,6 @@
     #tab-profile { max-width: 820px; margin: 0 auto; }
     #tab-reward { max-width: 920px; margin: 0 auto; }
     #tab-monthly { max-width: 100%; }
-    #tab-closet { max-width: 1180px; margin: 0 auto; }
     #tab-secret { max-width: 680px; margin: 0 auto; }
 
     /* ==================== 🎁 메럿보상 시트 레이아웃 ==================== */
@@ -904,118 +903,6 @@
     .anniv-date { font-weight: 800; font-size: 0.82rem; padding: 6px 12px; border-radius: 20px; background: #ffecb3; color: #d97706; white-space: nowrap; flex: 0 0 auto; }
     .dday-badge { font-weight: 800; font-size: 0.78rem; padding: 5px 10px; border-radius: 14px; background: var(--accent-color); color: #ffffff; min-width: 50px; text-align: center; flex: 0 0 auto; }
 
-    /* ==================== 👗 메루의옷장 가로형 그리드 + 줄바꿈 + 페이지네이션 ==================== */
-    .closet-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      width: 100%;
-    }
-    @media (max-width: 960px) {
-      .closet-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-    @media (max-width: 640px) {
-      .closet-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-    }
-
-    .closet-slot-card {
-      background: var(--item-bg);
-      border: 2px solid var(--item-border);
-      border-radius: 18px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-      transition: transform 0.18s ease, border-color 0.18s ease;
-      min-width: 0;
-    }
-    .closet-slot-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent-color);
-    }
-    .closet-photo-box {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      background: var(--card-bg);
-      border-bottom: 1.5px solid var(--item-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px;
-      overflow: hidden;
-      position: relative;
-    }
-    .closet-photo-box img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      object-position: center center;
-      border-radius: 12px;
-      display: block;
-    }
-    .closet-photo-empty {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--tab-text-color);
-      text-align: center;
-      line-height: 1.45;
-      padding: 8px;
-    }
-    .closet-body {
-      padding: 10px 12px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-    }
-    .closet-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .closet-title {
-      font-size: 0.88rem;
-      font-weight: 900;
-      color: var(--accent-color);
-      word-break: break-word;
-      min-width: 0;
-    }
-    .closet-tags-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      min-height: 22px;
-    }
-    .closet-tag-chip {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--accent-color);
-      background: var(--card-bg);
-      border: 1.5px solid var(--item-border);
-      padding: 3px 8px;
-      border-radius: 10px;
-      word-break: break-word;
-    }
-    .closet-tag-raw {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--text-color);
-      background: var(--card-bg);
-      border: 1px dashed var(--card-border);
-      padding: 5px 8px;
-      border-radius: 10px;
-      word-break: break-word;
-    }
-
     /* ==================== 📸 메루의비밀계정 (인스타 다중사진 캐러셀 + 페이지네이션) ==================== */
     .ig-feed-wrapper {
       display: flex;
@@ -1410,7 +1297,7 @@
       body { padding: 14px 6px 128px; }
       .card { padding: 14px 10px; border-radius: 18px; }
       .sheet-tabs { padding: 4px; border-radius: 18px; gap: 4px; }
-      .tab-btn { flex: 1 1 calc(33.333% - 4px); min-width: 0; font-size: 0.74rem; padding: 8px 4px; border-radius: 12px; }
+      .tab-btn { flex: 1 1 calc(25% - 4px); min-width: 0; font-size: 0.74rem; padding: 8px 4px; border-radius: 12px; }
       .calendar-header h2 { font-size: 1.2rem; }
       .cal-nav-btn { padding: 6px 14px; font-size: 0.85rem; border-radius: 12px; }
       .ig-carousel-track { height: 320px; }
@@ -1525,7 +1412,7 @@
     <div class="search-container">
       <div class="search-input-wrapper">
         <span style="font-size: 1rem;">🔍</span>
-        <input type="text" id="global-search-input" placeholder="홈, 프로필, 메럿보상, 월간 일정, 옷장, 비밀계정 검색..." oninput="handleGlobalSearch(this.value)">
+        <input type="text" id="global-search-input" placeholder="홈, 프로필, 메럿보상, 월간 일정, 비밀계정 검색..." oninput="handleGlobalSearch(this.value)">
         <button class="search-clear-btn" id="search-clear-btn" onclick="clearGlobalSearch()">×</button>
       </div>
       <button class="dark-mode-btn" id="dark-mode-toggle-btn" onclick="toggleDarkMode()">🌙 다크</button>
@@ -1537,7 +1424,6 @@
       <button class="tab-btn active" onclick="switchTab(event, 'home')">🏠 홈</button>
       <button class="tab-btn" onclick="switchTab(event, 'profile')">🎀 프로필</button>
       <button class="tab-btn" onclick="switchTab(event, 'monthly')">📅 월간 일정</button>
-      <button class="tab-btn" onclick="switchTab(event, 'closet')">👗 메루의옷장</button>
       <button class="tab-btn" onclick="switchTab(event, 'secret')">🔒 메루의비밀계정</button>
     </div>
 
@@ -1754,31 +1640,7 @@
       </div>
     </div>
 
-    <!-- ==================== 시트 4: 메루의옷장 ==================== -->
-    <div class="tab-content" id="tab-closet">
-      <div class="card">
-        <div class="section-header">
-          <div class="section-title">👗 메루의옷장</div>
-          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <span class="admin-only" style="font-size:0.78rem; font-weight:800; color:var(--accent-color);">
-              페이지당 칸 수
-              <select class="select-input" id="closet-per-page-select" onchange="changeClosetPerPage(this.value)">
-                <option value="4">4칸</option>
-                <option value="8" selected>8칸</option>
-                <option value="12">12칸</option>
-                <option value="16">16칸</option>
-              </select>
-            </span>
-            <button class="add-btn admin-only" onclick="addClosetItem()">+ 옷장 칸 추가</button>
-          </div>
-        </div>
-
-        <div class="closet-grid" id="closet-grid-list"></div>
-        <div class="pagination-bar" id="closet-pagination-bar"></div>
-      </div>
-    </div>
-
-    <!-- ==================== 시트 5: 메루의비밀계정 (인스타그램 컨셉) ==================== -->
+    <!-- ==================== 시트 4: 메루의비밀계정 (인스타그램 컨셉) ==================== -->
     <div class="tab-content" id="tab-secret">
       <div class="card">
         <div class="section-header">
@@ -2165,10 +2027,6 @@
     let secretPerPage = 5;
     let secretSlideIndices = {};
 
-    // 옷장 페이지네이션 상태
-    let closetCurrentPage = 1;
-    let closetPerPage = 8;
-
     const DEFAULT_REWARD_ITEMS = [
       { id: "reward-hot", title: "열혈보상", desc: "열혈 팬분들을 위한 특별 보상 안내를 작성하세요." },
       { id: "reward-month", title: "월혈보상", desc: "월혈 팬분들을 위한 이달의 보상 안내를 작성하세요." },
@@ -2182,7 +2040,6 @@
       profileImgSize: 156,
       sigMaxHeight: 560,
       secretPerPage: 5,
-      closetPerPage: 8,
       profile: { name: "메루 (MERU)", bio: "초섹시핫바디귀요미핑크공주 메루입니다", img: "" },
       rewards: DEFAULT_REWARD_ITEMS.map(r => ({ ...r })),
       fanCharacter: {
@@ -2209,32 +2066,6 @@
       ],
       schedules: [],
       anniversaries: [["2026-11-05", "1000일"]],
-      closetItems: [
-        {
-          id: "closet-1",
-          title: "코디 #1",
-          image: "",
-          tags: "#핑크 #리본 #원피스"
-        },
-        {
-          id: "closet-2",
-          title: "코디 #2",
-          image: "",
-          tags: "#데일리 #후드 #귀요미"
-        },
-        {
-          id: "closet-3",
-          title: "코디 #3",
-          image: "",
-          tags: "#방송룩 #포인트 #러블리"
-        },
-        {
-          id: "closet-4",
-          title: "코디 #4",
-          image: "",
-          tags: "#스페셜 #드레스 #메루룩"
-        }
-      ],
       secretPosts: [
         {
           id: "post-1",
@@ -2661,191 +2492,6 @@
       });
     }
 
-    /* ==================== 👗 메루의옷장 로직 (최신 항목이 앞으로) ==================== */
-    function normalizeClosetItems(items) {
-      const list = toArraySafe(items);
-      return list.map((item, idx) => ({
-        id: item.id || `closet-${idx}`,
-        title: item.title || `코디 #${idx + 1}`,
-        image: item.image || '',
-        tags: item.tags || ''
-      }));
-    }
-
-    function parseTagTokens(tagStr) {
-      if (!tagStr) return [];
-      return String(tagStr)
-        .split(/[\s,]+/)
-        .map(t => t.trim())
-        .filter(Boolean)
-        .map(t => t.startsWith('#') ? t : `#${t}`);
-    }
-
-    function changeClosetPerPage(val) {
-      closetPerPage = parseInt(val, 10) || 8;
-      storeData.closetPerPage = closetPerPage;
-      closetCurrentPage = 1;
-      renderClosetGrid();
-      triggerAutoSave();
-    }
-
-    function goToClosetPage(pageNum) {
-      const items = normalizeClosetItems(storeData.closetItems);
-      const totalPages = Math.max(1, Math.ceil(items.length / closetPerPage));
-      closetCurrentPage = Math.min(Math.max(1, pageNum), totalPages);
-      renderClosetGrid();
-      const card = document.querySelector('#tab-closet .card');
-      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function syncClosetDOMToStore() {
-      const cards = document.querySelectorAll('#closet-grid-list .closet-slot-card');
-      if (cards.length === 0 || !Array.isArray(storeData.closetItems)) return;
-      cards.forEach(card => {
-        const gIdx = parseInt(card.getAttribute('data-global-idx'), 10);
-        if (isNaN(gIdx) || !storeData.closetItems[gIdx]) return;
-        const titleEl = card.querySelector('.closet-title');
-        const tagRawEl = card.querySelector('.closet-tag-raw');
-        const urlInput = card.querySelector('.closet-url-input');
-        if (titleEl && document.activeElement !== titleEl) {
-          storeData.closetItems[gIdx].title = titleEl.textContent.trim() || `코디 #${gIdx + 1}`;
-        }
-        if (tagRawEl && document.activeElement !== tagRawEl) {
-          storeData.closetItems[gIdx].tags = tagRawEl.textContent.trim();
-        }
-        if (urlInput && urlInput.value.trim()) {
-          storeData.closetItems[gIdx].image = urlInput.value.trim();
-        }
-      });
-    }
-
-    function renderClosetGrid() {
-      const gridEl = document.getElementById('closet-grid-list');
-      const pagerEl = document.getElementById('closet-pagination-bar');
-      if (!gridEl) return;
-
-      storeData.closetItems = normalizeClosetItems(storeData.closetItems);
-      const items = storeData.closetItems;
-      const isEditable = getAdminState() || document.body.classList.contains('admin-mode');
-
-      if (items.length === 0) {
-        gridEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:32px 12px; color:var(--tab-text-color); font-weight:700;">아직 옷장에 등록된 칸이 없습니다.</div>';
-        if (pagerEl) pagerEl.innerHTML = '';
-        return;
-      }
-
-      const totalPages = Math.max(1, Math.ceil(items.length / closetPerPage));
-      if (closetCurrentPage > totalPages) closetCurrentPage = totalPages;
-      const startIdx = (closetCurrentPage - 1) * closetPerPage;
-      const pageItems = items.slice(startIdx, startIdx + closetPerPage);
-
-      gridEl.innerHTML = pageItems.map((item, localIdx) => {
-        const idx = startIdx + localIdx;
-        const imgSrc = (item.image || '').trim();
-        const tagTokens = parseTagTokens(item.tags);
-
-        const photoHtml = imgSrc
-          ? `<img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(item.title)}" loading="lazy">`
-          : `<div class="closet-photo-empty">👗 사진 없음<br>(업로드/URL 입력)</div>`;
-
-        const chipsHtml = tagTokens.length > 0
-          ? `<div class="closet-tags-wrap">${tagTokens.map(tk => `<span class="closet-tag-chip">${escapeHtml(tk)}</span>`).join('')}</div>`
-          : `<div class="closet-tags-wrap"><span style="font-size:0.72rem; color:var(--tab-text-color); opacity:0.75;">태그 없음</span></div>`;
-
-        return `
-          <div class="closet-slot-card" id="closet-card-${idx}" data-global-idx="${idx}">
-            <div class="closet-photo-box">
-              ${photoHtml}
-            </div>
-            <div class="closet-body">
-              <div class="closet-top-bar">
-                <div class="closet-title" contenteditable="${isEditable ? 'true' : 'false'}" oninput="if(storeData.closetItems[${idx}]) storeData.closetItems[${idx}].title = this.textContent.trim(); triggerAutoSave();">${escapeHtml(item.title)}</div>
-                <button type="button" class="del-btn admin-only" onclick="deleteClosetItem(${idx})" title="칸 삭제">×</button>
-              </div>
-
-              ${chipsHtml}
-
-              <div class="closet-tag-raw admin-only" contenteditable="true" data-placeholder="태그 입력 (예: #핑크 #원피스)" oninput="if(storeData.closetItems[${idx}]) storeData.closetItems[${idx}].tags = this.textContent.trim(); triggerAutoSave();">${escapeHtml(item.tags)}</div>
-
-              <div class="ig-admin-editor admin-only" style="margin-top:4px; padding-top:6px;">
-                <label class="add-btn" style="text-align:center; cursor:pointer; font-size:0.75rem; padding:4px 8px;">
-                  📷 사진 선택
-                  <input type="file" accept="image/*,image/gif" style="display:none;" onchange="handleClosetItemImageUpload(${idx}, event)">
-                </label>
-                <input type="text" class="url-input closet-url-input" style="font-size:0.76rem; padding:5px 8px;" value="${escapeAttr(imgSrc.startsWith('data:') ? '' : imgSrc)}" placeholder="이미지 URL 입력" oninput="updateClosetItemUrl(${idx}, this.value)">
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      if (pagerEl) {
-        if (totalPages <= 1) {
-          pagerEl.innerHTML = '';
-        } else {
-          let btnsHtml = `<button type="button" class="page-btn" ${closetCurrentPage <= 1 ? 'disabled' : ''} onclick="goToClosetPage(${closetCurrentPage - 1})">&lt;</button>`;
-          for (let p = 1; p <= totalPages; p++) {
-            btnsHtml += `<button type="button" class="page-btn ${p === closetCurrentPage ? 'active' : ''}" onclick="goToClosetPage(${p})">${p}</button>`;
-          }
-          btnsHtml += `<button type="button" class="page-btn" ${closetCurrentPage >= totalPages ? 'disabled' : ''} onclick="goToClosetPage(${closetCurrentPage + 1})">&gt;</button>`;
-          pagerEl.innerHTML = btnsHtml;
-        }
-      }
-    }
-
-    function addClosetItem() {
-      syncClosetDOMToStore();
-      if (!Array.isArray(storeData.closetItems)) storeData.closetItems = [];
-      const nextNum = storeData.closetItems.length + 1;
-      storeData.closetItems.unshift({
-        id: `closet-${Date.now()}`,
-        title: `코디 #${nextNum}`,
-        image: "",
-        tags: "#메루룩"
-      });
-      closetCurrentPage = 1;
-      renderClosetGrid();
-      triggerAutoSave();
-    }
-
-    function deleteClosetItem(idx) {
-      syncClosetDOMToStore();
-      if (!Array.isArray(storeData.closetItems)) return;
-      storeData.closetItems.splice(idx, 1);
-      renderClosetGrid();
-      triggerAutoSave();
-    }
-
-    function updateClosetItemUrl(idx, val) {
-      const clean = (val || '').trim();
-      if (!clean || !storeData.closetItems[idx]) return;
-      syncClosetDOMToStore();
-      const targetItem = { ...storeData.closetItems[idx], image: clean };
-      storeData.closetItems.splice(idx, 1);
-      storeData.closetItems.unshift(targetItem);
-      closetCurrentPage = 1;
-      renderClosetGrid();
-      triggerAutoSave();
-    }
-
-    function handleClosetItemImageUpload(idx, e) {
-      const file = e.target.files[0];
-      if (!file || !storeData.closetItems[idx]) return;
-      syncClosetDOMToStore();
-      requestAnimationFrame(() => {
-        readFileAsOptimizedImage(file, 800, 0.8, function(compressed) {
-          if (!storeData.closetItems[idx]) return;
-          const targetItem = { ...storeData.closetItems[idx], image: compressed };
-          storeData.closetItems.splice(idx, 1);
-          storeData.closetItems.unshift(targetItem);
-          closetCurrentPage = 1;
-          renderClosetGrid();
-          triggerAutoSave();
-          e.target.value = '';
-        });
-      });
-    }
-
     function extractStoreDataFromDOM() {
       const pName = document.getElementById('profile-name')?.textContent.trim() || '';
       const pBio = document.getElementById('profile-bio')?.textContent.trim() || '';
@@ -2902,8 +2548,6 @@
       if (profSlider) storeData.profileImgSize = parseInt(profSlider.value, 10) || 156;
 
       storeData.secretPerPage = secretPerPage;
-      storeData.closetPerPage = closetPerPage;
-      syncClosetDOMToStore();
 
       const pBg = document.getElementById('picker-bg')?.value;
       const pAccent = document.getElementById('picker-accent')?.value;
@@ -2998,15 +2642,6 @@
         secretPerPage = parseInt(data.secretPerPage, 10) || 5;
         const sel = document.getElementById('secret-per-page-select');
         if (sel && document.activeElement !== sel) sel.value = String(secretPerPage);
-      }
-      if (data.closetPerPage) {
-        closetPerPage = parseInt(data.closetPerPage, 10) || 8;
-        const cSel = document.getElementById('closet-per-page-select');
-        if (cSel && document.activeElement !== cSel) cSel.value = String(closetPerPage);
-      }
-
-      if (data.closetItems !== undefined) {
-        storeData.closetItems = normalizeClosetItems(data.closetItems);
       }
 
       if (data.secretPosts !== undefined) {
@@ -3145,7 +2780,6 @@
         }).join('');
       }
 
-      renderClosetGrid();
       renderSecretFeed();
       syncWeeklyScheduleFromCalendar();
 
@@ -3515,7 +3149,6 @@
       if (statusText) statusText.textContent = "관리자 모드 (🟢 실시간 저장 완료)";
       setEditable(true);
       renderRewardGrid();
-      renderClosetGrid();
       renderSecretFeed();
       renderCalendar();
     }
@@ -3534,7 +3167,6 @@
       renderFanCharAndOgq();
       renderSignatureBalloon();
       renderRewardGrid();
-      renderClosetGrid();
       renderSecretFeed();
       renderCalendar();
     }
@@ -3545,7 +3177,6 @@
         '.link-name-edit', '.anniv-title', '.cal-event-time', '.cal-event-text',
         '.ig-handle', '.ig-caption-text', '.ig-tags-text',
         '#fanchar-name', '#fanchar-desc', '#ogq-title',
-        '.closet-title', '.closet-tag-raw',
         '.reward-box-title', '.reward-box-desc'
       ];
       document.querySelectorAll(editableSelectors.join(', ')).forEach(el => {
@@ -3568,7 +3199,6 @@
       if (targetTab) targetTab.classList.add('active');
       applyPhotoDimensions();
       if (tabId === 'monthly') renderCalendar();
-      if (tabId === 'closet') renderClosetGrid();
       if (tabId === 'home') {
         renderHomePhoto();
         syncWeeklyScheduleFromCalendar();
@@ -3665,7 +3295,6 @@
         { id: 'tab-home', tabName: 'home', badge: '🏠 홈' },
         { id: 'tab-profile', tabName: 'profile', badge: '🎀 프로필' },
         { id: 'tab-reward', tabName: 'reward', badge: '🎁 메럿보상' },
-        { id: 'tab-closet', tabName: 'closet', badge: '👗 메루의옷장' },
         { id: 'tab-secret', tabName: 'secret', badge: '🔒 비밀계정' }
       ];
 
@@ -3673,7 +3302,7 @@
       targets.forEach(target => {
         const tabEl = document.getElementById(target.id);
         if (!tabEl) return;
-        const items = tabEl.querySelectorAll('.info-box-item, .item-row, .ig-post-card, .fan-char-layout, .closet-slot-card, .reward-box-card');
+        const items = tabEl.querySelectorAll('.info-box-item, .item-row, .ig-post-card, .fan-char-layout, .reward-box-card');
         items.forEach((item, idx) => {
           const clone = item.cloneNode(true);
           clone.querySelectorAll('.admin-only, button, select, input').forEach(el => el.remove());
@@ -4073,7 +3702,7 @@
         safeLocalStorageSet('last_updated_at', nowTimestamp.toString());
         safeLocalStorageSet('applied_cloud_version', nowTimestamp.toString());
         if (!safeLocalStorageSet('local_store_data', JSON.stringify(storeData))) {
-          const lightCopy = { ...storeData, homePhoto: '', signatureBalloonImg: '', closetItems: [], secretPosts: [] };
+          const lightCopy = { ...storeData, homePhoto: '', signatureBalloonImg: '', secretPosts: [] };
           safeLocalStorageSet('local_store_data', JSON.stringify(lightCopy));
         }
         safeLocalStorageSet('local_cal_events', JSON.stringify(calendarEvents));
@@ -4238,7 +3867,6 @@
           if (parsed && typeof parsed === 'object') {
             storeData = { ...storeData, ...parsed };
             storeData.secretPosts = normalizeSecretPosts(storeData.secretPosts);
-            storeData.closetItems = normalizeClosetItems(storeData.closetItems);
             storeData.rewards = normalizeRewards(storeData.rewards);
           }
         }
@@ -4322,7 +3950,6 @@
             if (data.storeData) {
               storeData = { ...storeData, ...data.storeData };
               storeData.secretPosts = normalizeSecretPosts(storeData.secretPosts);
-              storeData.closetItems = normalizeClosetItems(storeData.closetItems);
               storeData.rewards = normalizeRewards(storeData.rewards);
             }
             if (data.cal_events) {
